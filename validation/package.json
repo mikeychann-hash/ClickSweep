@@ -1,0 +1,7 @@
+{
+  "name":"clicksweep-local-validation",
+  "version":"0.2.0",
+  "private":true,
+  "scripts":{"test":"node real-apps.mjs"},
+  "dependencies":{"bootstrap":"5.3.9","swagger-ui-dist":"5.36.0"}
+}

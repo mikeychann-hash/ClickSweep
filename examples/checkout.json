@@ -1,0 +1,7 @@
+{
+  "name": "Review order",
+  "steps": [
+    { "click": "#review" },
+    { "waitFor": "#place-order" }
+  ]
+}

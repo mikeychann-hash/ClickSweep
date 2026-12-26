@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ClickSweep · Scan report</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" height="13" width="13" rx="2"/><path d="M15 5V4q0-1-2-1H5Q3 3 3 5v9q0 2 2 2"/></symbol>
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 16v4h16v-4"/></symbol>
+ <symbol id="left" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+ <symbol id="right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+ <symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M9 21h6m-3-3v3"/></symbol>
+ <symbol id="zoom" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5m11 5h5v-5"/></symbol>
+ <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-8 4 16 3-8h5"/></symbol>
+ <symbol id="stack" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+</svg>
+<header><div class="wrap navbar">
+  <div class="brand">
+    <svg viewBox="0 0 34 34" fill="none" aria-hidden="true"><path d="M4 13V5h8m10 0h8v8M4 21v8h8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path d="m11.5 11.5 6 19 3.8-7 6.7 7 3.2-3-7-7 7-3Z" fill="currentColor"/></svg>
+    ClickSweep
+  </div>
+  <span class="navtitle">Scan report</span>
+  <div class="actions">
+   <button id="json"><svg><use href="#download"/></svg>JSON</button>
+   <button id="brief" class="primary"><svg><use href="#copy"/></svg>Copy summary</button>
+  </div>
+</div></header>
+<main class="wrap">
+ <noscript>Enable JavaScript to view this offline report or open report.json.</noscript>
+ <section class="heading">
+  <div class="intro">
+   <div class="kicker"><span id="state"></span><span id="when"></span></div>
+   <h1 id="title"></h1>
+   <div class="sub"><code id="target"></code><span id="mode"></span></div>
+  </div>
+  <div class="metrics">
+    <div><strong id="total"></strong>Widths tested</div>
+    <div><strong id="affected"></strong>Affected</div>
+    <div><strong id="issues"></strong>Unique issues</div>
+  </div>
+ </section>
+ <section class="card diffbar" id="diffbar" hidden>
+  <div><b>Compared with the previous scan</b><span id="since"></span></div>
+  <div class="totals" id="totals"></div>
+ </section>
+ <aside id="notice" hidden></aside>
+ <section class="card timeline">
+   <div class="row">
+    <h2><svg><use href="#pulse"/></svg>Width sweep</h2>
+    <div class="legend" id="legend"></div>
+   </div>
+   <div id="scroll"><div id="ticks" role="group" aria-label="Tested widths in CSS pixels"></div></div>
+ </section>
+ <div class="grid">
+  <section class="card evidence">
+    <div class="toolbar">
+     <h2><svg><use href="#screen"/></svg>Viewport</h2>
+     <div class="controls">
+       <button class="icon" id="prev" aria-label="Previous width"><svg><use href="#left"/></svg></button>
+       <code id="size"></code>
+       <button class="icon" id="next" aria-label="Next width"><svg><use href="#right"/></svg></button>
+       <button class="icon" id="enlarge" aria-label="Expand screenshot"><svg><use href="#zoom"/></svg></button>
+     </div>
+    </div>
+    <div id="compareControls" hidden>
+      <div class="switch" role="group" aria-label="Compare screenshots">
+        <button data-view="before">Before</button>
+        <button data-view="split">Split</button>
+        <button data-view="after">After</button>
+        <button data-view="diff">Changes</button>
+      </div>
+      <span id="pixels"></span>
+    </div>
+    <div class="stage"><div id="frame">
+      <img id="shot" alt="Browser capture at the selected width">
+      <img id="old" class="old" alt="Earlier capture" hidden>
+      <canvas id="diff" aria-label="Pixel differences" hidden></canvas>
+      <span class="divider" id="divider" hidden></span>
+      <div id="marker" hidden></div>
+    </div><span id="missing" hidden>No screenshot captured</span></div>
+    <div id="sliderbar" hidden><label for="split">Before</label><input aria-label="Before and after boundary" id="split" type="range" min="0" max="100" value="72"><label for="split">After</label></div>
+  </section>
+  <div class="stack">
+    <section class="card delta" id="delta" hidden></section>
+   <section class="card detail">
+    <div class="toolbar">
+      <h2><svg><use href="#stack"/></svg>Findings</h2>
+      <select id="picker" aria-label="Select finding at this width"></select>
+      <span id="badge"></span>
+    </div>
+    <div id="details" aria-live="polite"></div>
+   </section>
+   <section class="card replay">
+    <h2>Replay steps</h2>
+    <ol id="steps"></ol>
+   </section>
+  </div>
+ </div>
+ <footer><span id="version"></span><span>Local report · Only sampled states were checked.</span></footer>
+</main>
+<dialog id="viewer"><div class="row"><strong id="dialogTitle">Screenshot</strong><button id="close">Close</button></div><div id="modalContent"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

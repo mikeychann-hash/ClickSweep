@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonora · Checkout demo</title>
+<style>
+  :root { font: 15px/1.45 "Segoe UI", Arial, sans-serif; color: #202620; background: #f7f8f5; }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body, h1, h2, p { margin: 0; }
+  body { padding: 0 4.5vw; }
+  header, main { max-width: 936px; margin: auto; }
+  header, .row, .brand, .steps, .note, button { display: flex; align-items: center; }
+  header, .row { justify-content: space-between; gap: 10px; }
+  header { height: 76px; border-bottom: 1px solid #dfe3dc; }
+  .brand { font-size: 25px; font-weight: 650; letter-spacing: -1.4px; gap: 9px; }
+  .brand svg { width: 30px; }
+  .note { color: #596058; font-size: 13px; gap: 6px; }
+  svg { display: block; }
+  .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.7; }
+  .heading { margin: 44px 0 20px; }
+  h1 { font-size: clamp(30px, 4.6vw, 44px); font-weight: 550; line-height: 1.2; letter-spacing: -1.7px; }
+  .steps { gap: 8px; font-size: 13px; }
+  .steps span { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 50%; background: #254d3c; color: white; font-weight: bold; font-size: 12px; }
+  .steps i { width: 32px; height: 1px; background: #c9cec7; margin-inline: 4px; }
+  body:not(.reviewing) .steps span:last-child { background: #e2e7e1; color: #566253; }
+  .order { display: grid; grid-template-columns: 1fr 1fr; background: white; box-shadow: 0 10px 24px #24392a08; border: 1px solid #e0e4dd; border-radius: 22px; }
+  .product { display: flex; flex-direction: column; justify-content: space-between; background: radial-gradient(ellipse at 40% 32%, #f0f3ed, #d6dfd2); border-radius: 21px 0 0 21px; padding: 20px 8% 32px; }
+  .headphones { width: 100%; height: 303px; margin-block: auto; }
+  h2 { font-size: 23px; font-weight: 600; letter-spacing: -.7px; }
+  .product h2 { font-size: 28px; letter-spacing: -1.25px; }
+  .specs { color: #505950; font-size: 14px; }
+  .specs::before { content: ""; display: inline-block; width: 10px; height: 10px; background: #3a3a3a; border-radius: 50%; margin-right: 6px; }
+  .panel { padding: 32px 9%; }
+  .details { margin: 14px 0 20px; border-bottom: 1px solid #e4e7e2; padding-bottom: 15px; }
+  .item { display: flex; align-items: center; gap: 12px; padding: 8px 0; }
+  .item svg { background: #f2f5f0; color: #43584d; padding: 10px; height: 40px; width: 40px; border-radius: 12px; }
+  .item b { font-size: 14px; font-weight: 600; }
+  .item p, .cost { color: #626961; font-size: 14px; }
+  .cost { margin-top: 8px; font-variant-numeric: tabular-nums; }
+  .total { margin-block: 16px 22px; font-size: 18px; font-weight: 600; letter-spacing: -.4px; }
+  .actions { position: relative; }
+  button { cursor: pointer; font: inherit; background: none; border: none; color: inherit; justify-content: center; gap: 8px; }
+  button:focus-visible { outline: 3px solid #568ef1; outline-offset: 3px; }
+  .primary { background: #1b4536; color: white; border-radius: 12px; width: 100%; height: 52px; font-weight: 600; }
+  .primary:hover { background: #245945; }
+  .primary .icon { position: absolute; right: 18px; width: 22px; height: 22px; }
+  #help { position: absolute; right: 0; top: calc(100% + 54px); font-size: 14px; font-weight: 600; color: #224233; background: #fff; border: 1px solid #d9ded7; box-shadow: 0 4px 14px #1e2f2612; border-radius: 99px; padding: 9px 16px; }
+  #help > * { pointer-events: none; }
+  #help:hover { background: #eaf4e8; }
+  footer { margin: 28px 0 32px; font-size: 13px; color: #657064; }
+  dialog { max-width: min(300px, 90vw); padding: 26px; color: inherit; border-radius: 20px; border: 0; }
+  dialog::backdrop { background: #0a1c1477; }
+  dialog p { margin: 12px 0 22px; }
+  @media (max-width: 680px) {
+    header { height: 62px; }
+    .brand { font-size: 22px; gap: 6px; }
+    .brand svg { width: 24px; }
+    .heading { margin: 20px 0 14px; }
+    .steps { gap: 5px; font-size: 12px; }
+    .steps i { width: 13px; margin: 0; }
+    .steps span { height: 19px; width: 19px; font-size: 11px; }
+    .order { grid-template-columns: 1fr; }
+    .product { flex-direction: row; align-items: center; justify-content: center; gap: 3%; padding: 9px 4%; border-radius: 21px 21px 0 0; }
+    .headphones { margin: 0; width: 42%; height: 118px; }
+    .product h2, h2 { font-size: 21px; }
+    .specs { font-size: 12px; }
+    .panel { padding: 20px 7%; }
+    .details { margin: 8px 0 14px; padding-bottom: 9px; }
+    .item { padding: 6px 0; }
+    .item p { font-size: 13px; }
+    .total { margin-block: 13px 16px; }
+    #help { top: calc(100% + 36px); }
+    footer { margin-top: 26px; }
+  }
+  @media (max-width: 350px) {
+    #help { right: -10px; padding-inline: 10px; font-size: 13px; }
+    h1 { font-size: 26px; }
+  }
+  /* Intentional regression. The expanded chat hit area overlays the action
+     only on the final step in this narrow tablet range. */
+  @media (min-width: 808px) and (max-width: 816px) {
+    .reviewing:not(.fixed) #help {
+      inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px);
+      border-radius: 16px; justify-content: flex-end; padding: 0 13px;
+      background: #e7fff840; border-color: #9fcfbe; box-shadow: 0 6px 16px #19443722;
+    }
+    .reviewing:not(.fixed) #help .icon { width: 38px; height: 38px; padding: 9px; background: #b8f4cf; border-radius: 50%; }
+    .reviewing:not(.fixed) #help span { display: none; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 32 32" fill="none" stroke="#285341" stroke-width="4" stroke-linecap="round" aria-hidden="true"><path d="M3 13v9M9.5 8v17M16 3v26M22.5 7v17M29 10v9"/></svg>Sonora</div>
+  <div class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 018 0v3m-4 4v3"/></svg>Secure checkout</div>
+</header>
+<main>
+  <div class="row heading">
+    <h1>Checkout</h1>
+    <div class="steps"><span id="first">1</span> Details <i></i><span>2</span> Review</div>
+  </div>
+  <div class="order">
+    <div class="product">
+      <svg class="headphones" viewBox="0 0 420 340" role="img" aria-label="Graphite headphones with a brushed metal finish">
+        <defs>
+          <linearGradient id="band" x1=".08" y1=".8" x2=".95" y2=".23">
+            <stop stop-color="#1e2021"/><stop offset=".18" stop-color="#36393a"/><stop offset=".35" stop-color="#767979"/><stop offset=".53" stop-color="#414546"/><stop offset=".76" stop-color="#151617"/><stop offset="1" stop-color="#424444"/>
+          </linearGradient>
+          <linearGradient id="rim" x1=".23" y1=".2" x2=".95" y2=".85">
+            <stop stop-color="#a5a9aa"/><stop offset=".13" stop-color="#5a5d5d"/><stop offset=".23" stop-color="#202324"/><stop offset=".46" stop-color="#1e2020"/><stop offset=".69" stop-color="#333637"/><stop offset=".88" stop-color="#0a0c0d"/><stop offset="1" stop-color="#47484a"/>
+          </linearGradient>
+          <linearGradient id="steel">
+            <stop stop-color="#27282a"/><stop offset=".17" stop-color="#ababab"/><stop offset=".35" stop-color="#656868"/><stop offset=".72" stop-color="#323336"/><stop offset=".9" stop-color="#878786"/><stop offset="1" stop-color="#232424"/>
+          </linearGradient>
+          <radialGradient id="face" cx=".25" cy=".14" r=".95">
+            <stop stop-color="#707574"/><stop offset=".51" stop-color="#444748"/><stop offset="1" stop-color="#232525"/>
+          </radialGradient>
+          <linearGradient id="foam" x2=".1" y2="1">
+            <stop stop-color="#515353"/><stop offset=".18" stop-color="#282a2a"/><stop offset=".52" stop-color="#2d2e2e"/><stop offset=".91" stop-color="#161717"/><stop offset="1" stop-color="#0a0d0d"/>
+          </linearGradient>
+          <radialGradient id="cushion">
+            <stop offset=".46" stop-color="#141616"/><stop offset=".72" stop-color="#333535"/><stop offset=".83" stop-color="#282929"/><stop offset="1" stop-color="#191a1b"/>
+          </radialGradient>
+          <linearGradient id="inside" x2=".8" y2="1">
+            <stop stop-color="#0a0b0c"/><stop offset=".44" stop-color="#151616"/><stop offset="1" stop-color="#252727"/>
+          </linearGradient>
+          <radialGradient id="shadow"><stop stop-color="#122518" stop-opacity=".27"/><stop offset="1" stop-color="#122518" stop-opacity="0"/></radialGradient>
+          <pattern id="mesh" width="3" height="3" patternUnits="userSpaceOnUse"><circle cx="1.5" cy="1.5" r=".7" fill="#fff" opacity=".076"/></pattern>
+        </defs>
+        <ellipse cx="211" cy="310" rx="176" ry="23" fill="url(#shadow)"/>
+        <g transform="rotate(-12 210 175)">
+          <!-- Inner cushion and the curved outer headband -->
+          <path d="M85 149C53 -26 344 -31 331 137" fill="none" stroke="#121515" stroke-width="32" stroke-linecap="round"/>
+          <path d="M87 149C55 -26 344 -29 331 137" fill="none" stroke="url(#foam)" stroke-width="29" stroke-linecap="round"/>
+          <path d="M70 151C48 -36 330 -29 318 139" fill="none" stroke="url(#band)" stroke-width="30"/>
+          <path d="M55 150C32 -56 347 -50 333 139" fill="none" stroke="#adadad" stroke-opacity=".52" stroke-width="1.6"/>
+          <path d="M84 150C64 -13 312 -15 304 139" fill="none" stroke="#0d1011" stroke-width="2"/>
+          <path d="M63 106l26 8M301 110l27 -6" stroke="#121414" stroke-width="3"/>
+          <!-- Far ear cup -->
+          <g transform="translate(302 226) rotate(23)">
+            <ellipse cx="14" rx="53" ry="79" fill="url(#rim)"/>
+            <rect x="-17" y="-100" width="18" height="49" rx="8" fill="url(#steel)"/>
+            <ellipse cx="-3" rx="53" ry="78" fill="url(#foam)"/>
+            <ellipse cx="-17" rx="50" ry="75" fill="url(#cushion)" stroke="#171818"/>
+            <ellipse cx="-17" rx="45" ry="68" fill="none" stroke="#c6c6c6" stroke-opacity=".19" stroke-dasharray="1 4"/>
+            <ellipse cx="-17" rx="28" ry="47" fill="url(#inside)" stroke="#111313" stroke-width="2"/>
+            <ellipse cx="-17" rx="26" ry="45" fill="url(#mesh)"/>
+          </g>
+          <!-- Near ear cup, knurled dial, two concentric brushed metal shells -->
+          <g transform="translate(129 222) rotate(-14)">
+            <ellipse cx="29" cy="-1" rx="64" ry="79" fill="url(#foam)"/>
+            <ellipse cx="23" rx="63" ry="78" fill="none" stroke="#121516" stroke-dasharray="2 3"/>
+            <ellipse cx="9" rx="66" ry="79" fill="#0c0d0d"/>
+            <ellipse cx="2" rx="67" ry="80" fill="url(#rim)"/>
+            <rect x="-21" y="-105" width="21" height="42" rx="9" fill="url(#steel)"/>
+            <rect x="-22" y="-77" width="33" height="15" rx="6" fill="url(#steel)"/>
+            <rect x="46" y="-61" width="14" height="19" rx="4" fill="url(#steel)" transform="rotate(-6 53 -52)"/>
+            <ellipse cx="-10" rx="60" ry="76" fill="url(#face)" stroke="url(#rim)" stroke-width="3"/>
+            <ellipse cx="-10" rx="55" ry="70" fill="none" stroke="#afb1af" stroke-width=".9" stroke-opacity=".38"/>
+            <path d="M-24 -4v10M-18 -9V9M-12 -14v27M-6 -10V8M0 -7v10" fill="none" stroke="#b7bbb8" stroke-width="3.25" stroke-linecap="round"/>
+            <path d="M34 60l5 -5" fill="none" stroke="#aae4b9" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <div><h2>Orbit One</h2><p class="specs">Graphite · Wireless</p></div>
+    </div>
+    <section class="panel">
+      <h2 id="step-title">Order details</h2>
+      <div class="details">
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h11v12H9m-4 0H3V6m11 3h4l4 5v4h-1m-7 0h3"/><circle cx="7" cy="18" r="2"/><circle cx="19" cy="18" r="2"/></svg>
+          <div><b>Standard delivery</b><p>3–5 business days</p></div>
+        </div>
+        <div class="item">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h3"/></svg>
+          <div><b>Payment method</b><p>Demo card ···· 4242</p></div>
+        </div>
+      </div>
+      <div class="row cost"><span>Subtotal</span><span>$249.00</span></div>
+      <div class="row cost"><span>Shipping</span><span>Free</span></div>
+      <div class="row total"><span>Total</span><span>$249.00</span></div>
+      <div class="actions">
+        <button id="review" type="button" class="primary">Review order <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <button id="place-order" type="button" class="primary" hidden>Place order</button>
+        <button type="button" id="help" aria-label="Chat with us">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a9 9 0 0 1-12 8.5L3 21l1.5-5A9 9 0 1 1 21 11Z"/><path d="M8 11h.1m3.9 0h.1m3.9 0h.1" stroke-width="2.3"/></svg>
+          <span>Chat with us</span>
+        </button>
+      </div>
+    </section>
+  </div>
+  <footer>ClickSweep demo</footer>
+</main>
+<dialog id="popup" aria-labelledby="message">
+  <h2 id="message"></h2>
+  <p>This demo runs offline. No payments or messages are sent.</p>
+  <form method="dialog"><button class="primary">Close</button></form>
+</dialog>
+<script>
+  const get = id => document.getElementById(id);
+  if (new URLSearchParams(location.search).get('fixed') === '1') document.body.classList.add('fixed');
+  get('review').onclick = () => {
+    get('review').hidden = true;
+    get('place-order').hidden = false;
+    get('step-title').textContent = 'Order summary';
+    get('first').textContent = '✓';
+    document.body.classList.add('reviewing');
+    get('place-order').focus({ preventScroll: true });
+  };
+  function show(message) {
+    get('message').textContent = message;
+    get('popup').showModal();
+  }
+  get('place-order').onclick = () => show('Order placed');
+  get('help').onclick = () => show('Sonora support');
+</script>
+</body>
+</html>
